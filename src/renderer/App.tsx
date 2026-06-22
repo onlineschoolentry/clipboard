@@ -27,11 +27,11 @@ export default function App() {
     void window.liquidClipboard.platform.get().then((platform) => {
       document.documentElement.dataset.platform = platform;
     });
-    const timer = window.setInterval(() => load(), 800);
     const offShown = window.liquidClipboard.window.onShown(() => load());
+    const offUpdated = window.liquidClipboard.clipboard.onUpdated(() => load());
     return () => {
-      window.clearInterval(timer);
       offShown();
+      offUpdated();
     };
   }, [load, loadSettings]);
 

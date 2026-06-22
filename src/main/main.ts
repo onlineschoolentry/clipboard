@@ -1,5 +1,5 @@
 import { app } from 'electron';
-import { createMainWindow } from './window';
+import { createMainWindow, showMainWindow } from './window';
 import { setupTray } from './tray';
 import { registerShortcuts, unregisterShortcuts } from './shortcuts';
 import { registerIpcHandlers } from './ipc/handlers';
@@ -14,7 +14,8 @@ if (!app.requestSingleInstanceLock()) {
 
 app.whenReady().then(() => {
   registerImageProtocolHandler();
-  createMainWindow();
+  const window = createMainWindow();
+  window.once('ready-to-show', () => showMainWindow());
   setupTray();
   registerIpcHandlers();
   registerShortcuts();

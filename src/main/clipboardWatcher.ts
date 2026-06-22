@@ -4,10 +4,19 @@ import { clipboard, nativeImage } from 'electron';
 import { ClipboardRepository, makeHash } from './db/clipboardRepository';
 import { getImageDir } from './db/database';
 import { SettingsService } from './settings';
+import { getMainWindow } from './window';
+import { ipcChannels } from './ipc/channels';
 import type { ClipType } from '../shared/types';
 
 let timer: NodeJS.Timeout | null = null;
 let lastHash = '';
+
+function notifyClipboardUpdated() {
+  const window = getMainWindow();
+  if (window && !window.isDestroyed()) {
+    window.webContents.send(ipcChannels.clipboardUpdated);
+  }
+}
 
 function classifyText(text: string): ClipType {
   const trimmed = text.trim();
@@ -44,6 +53,7 @@ function captureImage() {
 
   lastHash = hash;
   repo.prune(settings.get().historyLimit);
+  notifyClipboardUpdated();
   return true;
 }
 
@@ -67,6 +77,7 @@ function captureText() {
 
   lastHash = hash;
   repo.prune(settings.get().historyLimit);
+  notifyClipboardUpdated();
   return true;
 }
 

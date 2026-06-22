@@ -9,7 +9,12 @@ const api = {
     paste: (id: string) => ipcRenderer.invoke(ipcChannels.clipboardPaste, id) as Promise<boolean>,
     delete: (id: string) => ipcRenderer.invoke(ipcChannels.clipboardDelete, id) as Promise<boolean>,
     pin: (id: string, pinned: boolean) => ipcRenderer.invoke(ipcChannels.clipboardPin, id, pinned) as Promise<ClipboardClip | null>,
-    dragImage: (id: string) => ipcRenderer.invoke(ipcChannels.clipboardDragImage, id) as Promise<boolean>
+    dragImage: (id: string) => ipcRenderer.invoke(ipcChannels.clipboardDragImage, id) as Promise<boolean>,
+    onUpdated: (callback: () => void) => {
+      const listener = () => callback();
+      ipcRenderer.on(ipcChannels.clipboardUpdated, listener);
+      return () => ipcRenderer.off(ipcChannels.clipboardUpdated, listener);
+    }
   },
   settings: {
     get: () => ipcRenderer.invoke(ipcChannels.settingsGet) as Promise<AppSettings>,

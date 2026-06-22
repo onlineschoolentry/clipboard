@@ -6,6 +6,8 @@ import { applyWindowsMaterial } from './platform/win32';
 let mainWindow: BrowserWindow | null = null;
 
 export function createMainWindow() {
+  if (mainWindow && !mainWindow.isDestroyed()) return mainWindow;
+
   mainWindow = new BrowserWindow({
     width: 420,
     height: 560,
@@ -44,34 +46,38 @@ export function createMainWindow() {
     if (!mainWindow?.webContents.isDevToolsOpened()) hideMainWindow();
   });
 
+  mainWindow.on('closed', () => {
+    mainWindow = null;
+  });
+
   return mainWindow;
 }
 
 export function getMainWindow() {
-  return mainWindow;
+  return mainWindow && !mainWindow.isDestroyed() ? mainWindow : null;
 }
 
 export function showMainWindow(anchor?: Electron.Rectangle) {
-  if (!mainWindow) return;
+  const window = getMainWindow() ?? createMainWindow();
 
   const display = screen.getDisplayNearestPoint(screen.getCursorScreenPoint());
   const bounds = display.workArea;
-  const size = mainWindow.getBounds();
+  const size = window.getBounds();
   const x = anchor ? Math.round(anchor.x + anchor.width / 2 - size.width / 2) : Math.round(bounds.x + bounds.width - size.width - 24);
   const y = anchor ? Math.round(anchor.y + anchor.height + 8) : Math.round(bounds.y + 24);
 
-  mainWindow.setPosition(Math.max(bounds.x + 8, Math.min(x, bounds.x + bounds.width - size.width - 8)), Math.max(bounds.y + 8, y), false);
-  mainWindow.show();
-  mainWindow.focus();
-  mainWindow.webContents.send('window:shown');
+  window.setPosition(Math.max(bounds.x + 8, Math.min(x, bounds.x + bounds.width - size.width - 8)), Math.max(bounds.y + 8, y), false);
+  window.show();
+  window.focus();
+  window.webContents.send('window:shown');
 }
 
 export function hideMainWindow() {
-  mainWindow?.hide();
+  getMainWindow()?.hide();
 }
 
 export function toggleMainWindow(anchor?: Electron.Rectangle) {
-  if (!mainWindow) return;
-  if (mainWindow.isVisible()) hideMainWindow();
+  const window = getMainWindow();
+  if (window?.isVisible()) hideMainWindow();
   else showMainWindow(anchor);
 }

@@ -5,6 +5,7 @@ export const ipcChannels = {
   clipboardDelete: 'clipboard:delete',
   clipboardPin: 'clipboard:pin',
   clipboardDragImage: 'clipboard:drag-image',
+  clipboardUpdated: 'clipboard:updated',
   settingsGet: 'settings:get',
   settingsUpdate: 'settings:update',
   windowToggle: 'window:toggle',

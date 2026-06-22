@@ -69,6 +69,11 @@ html[data-platform="darwin"] .clip-card:hover {
   -webkit-app-region: drag;
 }
 
+/* macOS의 네이티브 창 제어 버튼 영역을 제목에서 비워 둔다. */
+html[data-platform="darwin"] .titlebar {
+  padding-left: 76px;
+}
+
 .titlebar strong,
 .settings-head strong {
   font-size: 13px;
