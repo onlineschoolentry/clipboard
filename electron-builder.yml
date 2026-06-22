@@ -1,0 +1,26 @@
+appId: com.clipboard.liquid
+productName: Liquid Clipboard
+directories:
+  output: release
+files:
+  - dist/**
+  - package.json
+  - assets/**
+asarUnpack:
+  - node_modules/better-sqlite3/**
+mac:
+  category: public.app-category.productivity
+  target:
+    - dmg
+  hardenedRuntime: true
+  entitlements: build/entitlements.mac.plist
+  entitlementsInherit: build/entitlements.mac.plist
+win:
+  target:
+    - nsis
+  artifactName: "${productName}-${version}-setup.${ext}"
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+afterSign: null
