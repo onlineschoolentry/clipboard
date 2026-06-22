@@ -15,12 +15,4 @@ mac:
   hardenedRuntime: true
   entitlements: build/entitlements.mac.plist
   entitlementsInherit: build/entitlements.mac.plist
-win:
-  target:
-    - nsis
-  artifactName: "${productName}-${version}-setup.${ext}"
-nsis:
-  oneClick: false
-  perMachine: false
-  allowToChangeInstallationDirectory: true
 afterSign: null

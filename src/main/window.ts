@@ -1,7 +1,6 @@
 import path from 'node:path';
 import { BrowserWindow, screen } from 'electron';
 import { applyDarwinMaterial } from './platform/darwin';
-import { applyWindowsMaterial } from './platform/win32';
 
 let mainWindow: BrowserWindow | null = null;
 
@@ -13,8 +12,8 @@ export function createMainWindow() {
     height: 560,
     show: false,
     frame: false,
-    transparent: process.platform !== 'win32',
-    backgroundColor: process.platform === 'win32' ? '#111113' : '#00000000',
+    transparent: true,
+    backgroundColor: '#00000000',
     resizable: false,
     skipTaskbar: true,
     alwaysOnTop: true,
@@ -30,11 +29,7 @@ export function createMainWindow() {
     }
   });
 
-  if (process.platform === 'darwin') {
-    applyDarwinMaterial(mainWindow);
-  } else if (process.platform === 'win32') {
-    applyWindowsMaterial(mainWindow);
-  }
+  applyDarwinMaterial(mainWindow);
 
   if (process.env.VITE_DEV_SERVER_URL) {
     mainWindow.loadURL(process.env.VITE_DEV_SERVER_URL);

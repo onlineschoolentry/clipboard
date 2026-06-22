@@ -9,6 +9,5 @@ export const ipcChannels = {
   settingsGet: 'settings:get',
   settingsUpdate: 'settings:update',
   windowToggle: 'window:toggle',
-  windowHide: 'window:hide',
-  platformGet: 'platform:get'
+  windowHide: 'window:hide'
 } as const;

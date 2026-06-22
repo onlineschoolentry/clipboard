@@ -1,6 +1,6 @@
 import { contextBridge, ipcRenderer } from 'electron';
 import { ipcChannels } from '../main/ipc/channels';
-import type { AppSettings, ClipboardClip, ClipType, PlatformName } from '../shared/types';
+import type { AppSettings, ClipboardClip, ClipType } from '../shared/types';
 
 const api = {
   clipboard: {
@@ -28,9 +28,6 @@ const api = {
       ipcRenderer.on('window:shown', listener);
       return () => ipcRenderer.off('window:shown', listener);
     }
-  },
-  platform: {
-    get: () => ipcRenderer.invoke(ipcChannels.platformGet) as Promise<PlatformName>
   }
 };
 

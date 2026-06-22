@@ -24,9 +24,6 @@ export default function App() {
   useEffect(() => {
     loadSettings();
     load();
-    void window.liquidClipboard.platform.get().then((platform) => {
-      document.documentElement.dataset.platform = platform;
-    });
     const offShown = window.liquidClipboard.window.onShown(() => load());
     const offUpdated = window.liquidClipboard.clipboard.onUpdated(() => load());
     return () => {

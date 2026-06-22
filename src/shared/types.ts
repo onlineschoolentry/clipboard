@@ -1,5 +1,3 @@
-export type PlatformName = 'darwin' | 'win32' | 'linux' | string;
-
 export type ClipType = 'text' | 'image' | 'url' | 'file';
 
 export interface ClipboardClip {

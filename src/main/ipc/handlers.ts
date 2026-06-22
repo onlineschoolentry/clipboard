@@ -26,5 +26,4 @@ export function registerIpcHandlers() {
   });
   ipcMain.handle(ipcChannels.windowToggle, () => toggleMainWindow());
   ipcMain.handle(ipcChannels.windowHide, () => hideMainWindow());
-  ipcMain.handle(ipcChannels.platformGet, () => process.platform);
 }

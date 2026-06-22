@@ -30,6 +30,12 @@ export function SettingsView({ onClose }: Props) {
         <input value={settings.shortcut} onChange={(event) => update({ shortcut: event.target.value })} />
       </label>
 
+      <div className="shortcut-note">
+        <span>빠른 캡처</span>
+        <kbd>⌘⇧S</kbd>
+        <small>영역을 선택하면 바로 클립보드에 복사됩니다.</small>
+      </div>
+
       <label className="field-row">
         <span>히스토리</span>
         <input

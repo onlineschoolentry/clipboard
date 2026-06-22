@@ -7,7 +7,7 @@ function createTrayIcon() {
   const icon = nativeImage.createFromDataURL(
     'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAALUlEQVR4AWP4//8/AyUYTFhYGCjGgA0w1YJNMBpGNcBoGNWADcMmxKqBAQB7ZgQhV0lQ2AAAAABJRU5ErkJggg=='
   );
-  icon.setTemplateImage(process.platform === 'darwin');
+  icon.setTemplateImage(true);
   return icon;
 }
 

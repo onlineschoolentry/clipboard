@@ -2,7 +2,7 @@ import { app } from 'electron';
 import { getDatabase } from './db/database';
 import type { AppSettings } from '../shared/types';
 
-const defaultShortcut = process.platform === 'darwin' ? 'Command+Shift+V' : 'Control+Shift+V';
+const defaultShortcut = 'Command+Shift+V';
 
 const defaults: AppSettings = {
   shortcut: defaultShortcut,
